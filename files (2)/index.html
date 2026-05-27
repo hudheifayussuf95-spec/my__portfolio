@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hudeyfa Yussuf - Junior Software Engineer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+            background: #ffffff;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            body {
+                background: #0a0e27;
+                color: #e5e7eb;
+            }
+            .navbar { background: rgba(10, 14, 39, 0.98); }
+            .hero { background: linear-gradient(135deg, #1a2847 0%, #0f172a 100%); }
+            .section { background: #0f172a; }
+            .card { background: #1a2847; border-color: #2d3e5f; }
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .nav-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 0.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #555;
+            font-weight: 500;
+            padding: 0.5rem 1.2rem;
+            border-radius: 0.5rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .nav-links a { color: #d1d5db; }
+        }
+
+        .nav-links a:hover {
+            background: #f0f4ff;
+            color: #3b82f6;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .nav-links a:hover {
+                background: rgba(59, 130, 246, 0.15);
+                color: #60a5fa;
+            }
+        }
+
+        .nav-links a.active {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            color: white;
+        }
+
+        .hero {
+            margin-top: 70px;
+            padding: 8rem 2rem;
+            background: linear-gradient(135deg, #f0f9ff 0%, #f3e8ff 100%);
+            text-align: center;
+        }
+
+        .hero-content {
+            background-color: #6b2626;
+            color: #222;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }   
+
+        .hero-content .subtitle {
+            font-size: 1.4rem;
+            color: #000000;
+            margin-bottom: 1rem;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .hero-content .subtitle { color: #9ca3af; }
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            color: #555;
+            max-width: 800px;
+            margin: 0 auto 2.5rem;
+            line-height: 1.8;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .hero-content p { color: #d1d5db; }
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.85rem 1.8rem;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            color: white;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #3b82f6;
+            border: 2px solid #3b82f6;
+        }
+
+        .btn-secondary:hover {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .section {
+            padding: 6rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section h2 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .section-subtitle { color: #9ca3af; }
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            margin-top: 2rem;
+        }
+
+        .about-text h3 {
+            font-size: 1.6rem;
+            margin-bottom: 1.2rem;
+            color: #1e40af;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .about-text h3 { color: #60a5fa; }
+        }
+
+        .about-text p {
+            color: #555;
+            margin-bottom: 1.2rem;
+            line-height: 1.9;
+            font-size: 1rem;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .about-text p { color: #d1d5db; }
+        }
+
+        .about-highlights {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .highlight-box {
+            background: #f3f4f6;
+            padding: 2rem;
+            border-radius: 0.75rem;
+            border-left: 5px solid #3b82f6;
+            transition: all 0.3s ease;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .highlight-box {
+                background: #1f2937;
+                border-left-color: #60a5fa;
+            }
+        }
+
+        .highlight-box:hover {
+            transform: translateX(8px);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15);
+        }
+
+        .highlight-box h4 {
+            font-size: 0.85rem;
+            color: #666;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .highlight-box h4 { color: #9ca3af; }
+        }
+
+        .highlight-box p {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #1a1a1a;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .highlight-box p { color: #f3f4f6; }
+        }
+
+        footer {
+            background: #f9fafb;
+            padding: 2rem;
+            text-align: center;
+            color: #666;
+            margin-top: 4rem;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            footer {
+                background: #0f172a;
+                color: #9ca3af;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .nav-links {
+                gap: 0.25rem;
+            }
+
+            .nav-links a {
+                padding: 0.5rem 0.8rem;
+                font-size: 0.9rem;
+            }
+
+            .about-highlights {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <i class="fas fa-code"></i> HY
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="about.html"><i class="fas fa-user"></i> About</a></li>
+                <li><a href="projects.html"><i class="fas fa-folder"></i> Projects</a></li>
+                <li><a href="skills.html"><i class="fas fa-tools"></i> Skills</a></li>
+                <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Hudeyfa Yussuf</h1>
+            <p class="subtitle">Junior Software Engineer</p>
+            <p>Motivated Computer Science student with strong analytical skills, hands-on programming experience, and a proven ability to solve problems through teamwork, creativity, and critical thinking. Based in Garissa, Kenya.</p>
+            <div class="cta-buttons">
+                <a href="projects.html" class="btn btn-primary">
+                    <i class="fas fa-folder-open"></i> View My Projects
+                </a>
+                <a href="contact.html" class="btn btn-secondary">
+                    <i class="fas fa-paper-plane"></i> Contact Me
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>Welcome to My Portfolio</h2>
+        <p class="section-subtitle">Explore my journey as a Computer Science student and software developer</p>
+        
+        <div class="about-grid">
+            <div class="about-text">
+                <h3>Passionate About Technology</h3>
+                <p>I'm a Computer Science student at Umma University with practical experience in software development, database management, and ICT systems. My background spans from academic coursework to real-world professional experience.</p>
+                <p>I've worked on diverse projects including database systems, web applications, and ICT support, demonstrating versatility and commitment to continuous learning. I'm particularly interested in solving real-world problems through technology.</p>
+                <p>Currently seeking opportunities where I can contribute my technical skills, problem-solving abilities, and collaborative mindset to meaningful projects while expanding my professional expertise.</p>
+            </div>
+            <div class="about-highlights">
+                <div class="highlight-box">
+                    <h4>University</h4>
+                    <p>Umma University</p>
+                </div>
+                <div class="highlight-box">
+                    <h4>Degree</h4>
+                    <p>Computer Science</p>
+                </div>
+                <div class="highlight-box">
+                    <h4>Location</h4>
+                    <p>Garissa, Kenya</p>
+                </div>
+                <div class="highlight-box">
+                    <h4>Experience</h4>
+                    <p>1-2 Years</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Hudeyfa Yussuf. All rights reserved. | Built with HTML, CSS & JavaScript</p>
+    </footer>
+
+    <script>
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            if (link.href === window.location.href) {
+                link.classList.add('active');
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Hudeyfa Yussuf</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+            background: #ffffff;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            body {
+                background: #0a0e27;
+                color: #e5e7eb;
+            }
+            .navbar { background: rgba(10, 14, 39, 0.98); }
+            .page-header { background: linear-gradient(135deg, #1a2847 0%, #0f172a 100%); }
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .nav-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 0.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #555;
+            font-weight: 500;
+            padding: 0.5rem 1.2rem;
+            border-radius: 0.5rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .nav-links a { color: #d1d5db; }
+        }
+
+        .nav-links a:hover {
+            background: #f0f4ff;
+            color: #3b82f6;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .nav-links a:hover {
+                background: rgba(59, 130, 246, 0.15);
+                color: #60a5fa;
+            }
+        }
+
+        .nav-links a.active {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            color: white;
+        }
+
+        .page-header {
+            margin-top: 70px;
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, #f0f9ff 0%, #f3e8ff 100%);
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #1e40af, #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .page-header p {
+            font-size: 1.1rem;
+            color: #666;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .page-header p { color: #9ca3af; }
+        }
+
+        .section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            color: #1e40af;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .section h2 { color: #60a5fa; }
+        }
+
+        .section h2 i {
+            font-size: 2.2rem;
+            color: #3b82f6;
+        }
+
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline-item {
+            margin-bottom: 3rem;
+            padding-left: 3rem;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(to bottom, #3b82f6, #8b5cf6);
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: -8px;
+            top: 6px;
+            width: 16px;
+            height: 16px;
+            background: white;
+            border: 3px solid #3b82f6;
+            border-radius: 50%;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .timeline-item::after {
+                background: #0a0e27;
+            }
+        }
+
+        .timeline-item h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 0.3rem;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .timeline-item h3 { color: #f3f4f6; }
+        }
+
+        .timeline-date {
+            font-size: 0.9rem;
+            color: #3b82f6;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-item p {
+            color: #555;
+            line-height: 1.7;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .timeline-item p { color: #d1d5db; }
+        }
+
+        .timeline-item ul {
+            color: #555;
+            line-height: 1.8;
+            margin-left: 1.5rem;
+            margin-top: 0.5rem;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .timeline-item ul { color: #d1d5db; }
+        }
+
+        .achievement-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .achievement-card {
+            background: #f9fafb;
+            padding: 2rem;
+            border-radius: 0.75rem;
+            border-top: 4px solid #3b82f6;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .achievement-card {
+                background: #1f2937;
+            }
+        }
+
+        .achievement-card h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 0.5rem;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .achievement-card h3 { color: #f3f4f6; }
+        }
+
+        .achievement-card p {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .achievement-card p { color: #d1d5db; }
+        }
+
+        footer {
+            background: #f9fafb;
+            padding: 2rem;
+            text-align: center;
+            color: #666;
+            margin-top: 4rem;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            footer {
+                background: #0f172a;
+                color: #9ca3af;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .section h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <i class="fas fa-code"></i> HY
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="about.html" class="active"><i class="fas fa-user"></i> About</a></li>
+                <li><a href="projects.html"><i class="fas fa-folder"></i> Projects</a></li>
+                <li><a href="skills.html"><i class="fas fa-tools"></i> Skills</a></li>
+                <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="page-header">
+        <h1>About Me</h1>
+        <p>My journey as a Computer Science student and Software Engineer</p>
+    </section>
+
+    <section class="section">
+        <h2><i class="fas fa-briefcase"></i> Professional Background</h2>
+        
+        <p style="color: #555; line-height: 1.8; margin-bottom: 1.5rem; font-size: 1.05rem;">
+            I'm a motivated Computer Science student at Umma University with strong analytical skills and hands-on programming experience. Based in Garissa, Kenya, I have practical experience in ICT systems, software development, and educational support. I'm committed to continuous learning in modern technologies and software development.
+        </p>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <h3>Interim Lecturer - Alisson College</h3>
+                <p class="timeline-date">2025</p>
+                <ul>
+                    <li>Taught foundational computing and digital skills to learners</li>
+                    <li>Prepared and delivered lessons ensuring clarity, engagement, and practical understanding</li>
+                    <li>Supported students with academic guidance and hands-on technical assistance</li>
+                </ul>
+            </div>
+
+            <div class="timeline-item">
+                <h3>ICT Attachment - Kenya Rural Roads Authority (KeRRA)</h3>
+                <p class="timeline-date">Kajiado Regional Office | 2024</p>
+                <ul>
+                    <li>Assisted in managing and updating ICT systems, hardware, and software</li>
+                    <li>Supported staff with troubleshooting, networking, and computer maintenance tasks</li>
+                    <li>Helped organize and digitize documents, improving accessibility and workflow</li>
+                    <li>Collaborated with ICT officers to support office technology operations</li>
+                </ul>
+            </div>
+
+            <div class="timeline-item">
+                <h3>Student Leader - Umma University</h3>
+                <p class="timeline-date">Director of Sport and Entertainment</p>
+                <ul>
+                    <li>Coordinated university sports activities, tournaments, and student entertainment events</li>
+                    <li>Managed teams, delegated tasks, and ensured events ran smoothly</li>
+                    <li>Enhanced teamwork and student involvement through effective communication and planning</li>
+                </ul>
+            </div>
+
+            <div class="timeline-item">
+                <h3>Higher Education</h3>
+                <p class="timeline-date">Umma University | 2022 - Present</p>
+                <p><strong>Bachelor of Science in Computer Science</strong></p>
+                <p style="margin-top: 0.5rem; font-size: 0.95rem;">Relevant Coursework: Database Management, Coding & Algorithms, System Design, Problem Solving</p>
+            </div>
+
+            <div class="timeline-item">
+                <h3>Secondary Education</h3>
+                <p class="timeline-date">Garissa High School | 2018 - 2021</p>
+                <p><strong>Kenya Certificate of Secondary Education (KCSE)</strong></p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2><i class="fas fa-certificate"></i> Certifications & Achievements</h2>
+        
+        <div class="achievement-grid">
+            <div class="achievement-card">
+                <h3><i class="fas fa-shield-alt"></i> Fundamentals of Cybersecurity</h3>
+                <p>IBM - Comprehensive understanding of cybersecurity principles and practices</p>
+            </div>
+
+            <div class="achievement-card">
+                <h3><i class="fas fa-mouse"></i> Human-Computer Interface</h3>
+                <p>IBM - Design and user experience principles for software applications</p>
+            </div>
+
+            <div class="achievement-card">
+                <h3><i class="fas fa-network-wired"></i> Cisco Networking</h3>
+                <p>Networking fundamentals and practical networking skills</p>
+            </div>
+
+            <div class="achievement-card">
+                <h3><i class="fas fa-trophy"></i> Director of Sport</h3>
+                <p>Umma University - Student leadership and event management role</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2><i class="fas fa-star"></i> Key Strengths</h2>
+        
+        <div class="achievement-grid">
+            <div class="achievement-card">
+                <h3><i class="fas fa-code"></i> Technical Expertise</h3>
+                <p>Database management, coding, algorithms, and system design with hands-on programming experience.</p>
+            </div>
+
+            <div class="achievement-card">
+                <h3><i class="fas fa-comments"></i> Communication</h3>
+                <p>Professional communication skills, client handling, and ability to explain technical concepts clearly.</p>
+            </div>
+
+            <div class="achievement-card">
+                <h3><i class="fas fa-puzzle-piece"></i> Problem Solving</h3>
+                <p>Analytical and critical thinking skills with ability to identify and implement effective solutions.</p>
+            </div>
+
+            <div class="achievement-card">
+                <h3><i class="fas fa-users"></i> Team Collaboration</h3>
+                <p>Experience working in teams, managing projects, and coordinating with diverse stakeholders.</p>
+            </div>
+
+            <div class="achievement-card">
+                <h3><i class="fas fa-sync"></i> Adaptability</h3>
+                <p>Adaptable to different roles and environments, from ICT support to teaching and technical roles.</p>
+            </div>
+
+            <div class="achievement-card">
+                <h3><i class="fas fa-graduation-cap"></i> Continuous Learning</h3>
+                <p>Committed to continuous learning and professional development in modern technologies.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Hudeyfa Yussuf. All rights reserved. | Built with HTML, CSS & JavaScript</p>
+    </footer>
+
+    <script>
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            if (link.href === window.location.href) {
+                link.classList.add('active');
+            }
+        });
+    </script>
+</body>
+</html>
